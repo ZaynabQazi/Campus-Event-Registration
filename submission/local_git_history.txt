@@ -1,0 +1,3 @@
+f7d9a40 Add CI workflow and submission evidence notes
+bac9686 Add automated registration and boundary tests
+9f31dd1 Build modular event registration core

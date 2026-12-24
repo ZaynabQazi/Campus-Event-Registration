@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campus-event-registration"
+version = "1.0.0"
+description = "A small CLI prototype for campus event registration"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["campus_event"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

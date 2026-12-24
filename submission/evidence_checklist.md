@@ -8,7 +8,7 @@
 - [x] Security review notes
 - [x] GitHub Actions workflow YAML
 - [ ] Screenshot of AI assistant interaction (capture from the actual assistant interface)
-- [ ] GitHub repository URL and remote push evidence
+- [x] GitHub repository URL (https://github.com/ZaynabQazi/Campus-Event-Registration) and push screenshot (screenshots/git_push.png)
 - [ ] GitHub Actions failing-run and passing-run URLs/screenshots
 - [ ] Student name and registration number on any required cover sheet
 - [ ] Student-run terminal screenshots if physical evidence is required

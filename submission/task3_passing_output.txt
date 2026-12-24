@@ -1,0 +1,11 @@
+$ python -m pytest tests/test_events.py::test_capacity_limit_is_enforced -v   (after restoring '>=')
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/w
+configfile: pyproject.toml
+plugins: platformdirs-4.13.0, cov-7.1.0
+collecting ... collected 1 item
+
+tests/test_events.py::test_capacity_limit_is_enforced PASSED             [100%]
+
+============================== 1 passed in 0.01s ===============================

@@ -11,3 +11,6 @@
 - Centralized input/business validation in `Event` and `EventService`.
 - Added explicit checks for invalid event IDs, duplicate registrations, empty names, and capacity boundaries.
 - Avoided storing secrets or adding unnecessary network/database dependencies.
+- Names are limited to 100 printable characters (blocks terminal escape sequences).
+- Ctrl+C or closed input now exits cleanly; number errors show a clear message.
+- CI token limited to `permissions: contents: read`.

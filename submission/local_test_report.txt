@@ -1,26 +1,49 @@
-COMMAND: python -m pytest -q --cov=campus_event --cov-report=term-missing
-EXIT CODE: 0
+COMMAND: python -m pytest -v --cov=campus_event --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- /root/.cache/uv/builds-v0/.tmpPukgOQ/bin/python
+rootdir: /home/claude/r/f
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 27 items
 
-[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                               [100%][0m
+tests/test_cli.py::test_full_menu_flow PASSED                            [  3%]
+tests/test_cli.py::test_errors_are_reported_clearly PASSED               [  7%]
+tests/test_cli.py::test_closed_input_exits_cleanly PASSED                [ 11%]
+tests/test_events.py::test_event_creation_and_listing PASSED             [ 14%]
+tests/test_events.py::test_successful_registration PASSED                [ 18%]
+tests/test_events.py::test_duplicate_registration_is_rejected PASSED     [ 22%]
+tests/test_events.py::test_invalid_event_id_is_rejected PASSED           [ 25%]
+tests/test_events.py::test_capacity_limit_is_enforced PASSED             [ 29%]
+tests/test_events.py::test_cancellation PASSED                           [ 33%]
+tests/test_events.py::test_empty_student_name_is_rejected PASSED         [ 37%]
+tests/test_events.py::test_event_capacity_must_be_positive PASSED        [ 40%]
+tests/test_events.py::test_cancel_unregistered_student_is_rejected PASSED [ 44%]
+tests/test_events.py::test_event_ids_must_be_unique PASSED               [ 48%]
+tests/test_events.py::test_spacing_variants_are_duplicates[Ali  Khan] PASSED [ 51%]
+tests/test_events.py::test_spacing_variants_are_duplicates[ali\tkhan] PASSED [ 55%]
+tests/test_events.py::test_spacing_variants_are_duplicates[  ALI   KHAN ] PASSED [ 59%]
+tests/test_events.py::test_unsafe_student_name_is_rejected[name0] PASSED [ 62%]
+tests/test_events.py::test_unsafe_student_name_is_rejected[Ali\x1b[2J] PASSED [ 66%]
+tests/test_events.py::test_name_of_exactly_100_characters_is_accepted PASSED [ 70%]
+tests/test_events.py::test_seat_is_reusable_after_cancellation PASSED    [ 74%]
+tests/test_events.py::test_invalid_event_data_is_rejected[0-Talk] PASSED [ 77%]
+tests/test_events.py::test_invalid_event_data_is_rejected[-1-Talk] PASSED [ 81%]
+tests/test_events.py::test_invalid_event_data_is_rejected[2-   ] PASSED  [ 85%]
+tests/test_events.py::test_unicode_variants_are_duplicates PASSED        [ 88%]
+tests/test_events.py::test_non_integer_event_id_is_rejected PASSED       [ 92%]
+tests/test_events.py::test_overlong_event_title_is_rejected PASSED       [ 96%]
+tests/test_events.py::test_cancel_second_registration PASSED             [100%]
+
 ================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+_______________ coverage: platform linux, python 3.13.14-final-0 _______________
 
 Name                       Stmts   Miss Branch BrPart  Cover   Missing
 ----------------------------------------------------------------------
 campus_event/__init__.py       3      0      0      0   100%
-campus_event/cli.py           41     41     16      0     0%   3-50
-campus_event/models.py        14      2      6      2    80%   24, 26
-campus_event/service.py       37      2     16      3    91%   29, 55, 59->58
+campus_event/cli.py           50      1     16      1    97%   73
+campus_event/models.py        16      0      8      0   100%
+campus_event/service.py       44      0     18      0   100%
 ----------------------------------------------------------------------
-TOTAL                         95     45     38      5    50%
-[32m[32m[1m10 passed[0m[32m in 0.25s[0m[0m
-Spreadsheet runtime warmup failed during python startup
-Traceback (most recent call last):
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
-artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+TOTAL                        113      1     42      1    99%
+============================== 27 passed in 0.06s ==============================

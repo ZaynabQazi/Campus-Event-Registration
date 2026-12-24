@@ -1,0 +1,24 @@
+$ python -m pytest tests/test_events.py::test_unicode_variants_are_duplicates   (before fix)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/claude/w
+configfile: pyproject.toml
+plugins: platformdirs-4.13.0, cov-7.1.0
+collected 1 item
+
+tests/test_events.py F                                                   [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_unicode_variants_are_duplicates _____________________
+
+service = <campus_event.service.EventService object at 0x7f79df9f5220>
+
+    def test_unicode_variants_are_duplicates(service: EventService) -> None:
+        service.register_student(1, "Jos\u00e9")
+>       with pytest.raises(ValueError, match="already registered"):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_events.py:104: Failed
+=========================== short test summary info ============================
+FAILED tests/test_events.py::test_unicode_variants_are_duplicates - Failed: D...
+============================== 1 failed in 0.02s ===============================

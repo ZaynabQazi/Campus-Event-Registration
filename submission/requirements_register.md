@@ -14,6 +14,11 @@
 | NFR-02 | Non-functional | Business rules shall be separated from command-line interaction to support maintainability and automated testing. | Inspect module boundaries and test the service without CLI input. |
 
 ## Two measurable requirements
+| ID | Vague version | Measurable version |
+|---|---|---|
+| NFR-01 | "The system should give good feedback." | Every menu action prints a success or error message; no invalid input causes an uncaught exception. |
+| NFR-02 | "The code should be maintainable." | All registration rules can be tested through `EventService` without calling `input()`. |
+
 1. **NFR-01 (measurable):** Every supported CLI operation shall print a success message after completion; invalid input shall print an error message rather than terminate with an uncaught exception. **Test:** exercise each menu action with valid and invalid input and inspect output/exit behavior.
 2. **NFR-02 (measurable):** Registration rules shall be testable by importing `EventService` without invoking `input()` or starting the CLI. **Test:** run the pytest suite directly against `EventService`.
 

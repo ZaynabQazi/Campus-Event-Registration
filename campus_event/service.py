@@ -95,7 +95,7 @@ class EventService:
         event = self.get_event(event_id)
         if any(name.casefold() == normalized_name.casefold() for name in event.registrations):
             raise ValueError("Student is already registered for this event.")
-        if len(event.registrations) > event.capacity:
+        if len(event.registrations) >= event.capacity:
             raise ValueError("Event is full; registration is closed.")
         event.registrations.append(normalized_name)
 
